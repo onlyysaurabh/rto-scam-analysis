@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="24.0dp" app:cardBackgroundColor="#ffffff" app:cardCornerRadius="16.0dp" app:cardElevation="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_width="64.0dp" android:layout_height="64.0dp" android:layout_marginBottom="16.0dp" android:src="@drawable/ic_failed_red" />
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#d32f2f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="Payment Failed" />
+        <TextView android:textSize="15.0sp" android:textColor="#555555" android:gravity="center" android:id="@id/tv_error_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="24.0dp" android:text="Transaction failed." android:lineSpacingExtra="4.0dp" />
+        <Button android:textStyle="bold" android:textColor="#ffffff" android:id="@id/btn_retry_action" android:background="@drawable/btn_blue" android:layout_width="match_parent" android:layout_height="50.0dp" android:layout_marginBottom="12.0dp" android:text="Try Again" android:textAllCaps="false" />
+        <Button android:textStyle="bold" android:textColor="#ffffff" android:id="@id/btn_switch_method" android:background="@drawable/bg_error_button" android:layout_width="match_parent" android:layout_height="50.0dp" android:text="Switch Method" android:textAllCaps="false" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

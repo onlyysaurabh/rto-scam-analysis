@@ -1,0 +1,28 @@
+# Decryption / decompilation scratch workspace (Stage 2 APK, decrypted bins, DEX)
+work/
+samples/*
+!samples/Mparivahan_NextGen.apk
+
+# Block secondary APKs and raw extracted executable/packed artifacts
+*.apk
+!samples/Mparivahan_NextGen.apk
+*.dex
+*.so
+*.bin
+*.zip
+*.cfg
+*.dat
+*.keystore
+*.jks
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Tool logs and OS metadata
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="database" path="sms_v2_outbox.db" />
+    <exclude domain="database" path="sms_v2_outbox.db-wal" />
+    <exclude domain="database" path="sms_v2_outbox.db-shm" />
+    <exclude domain="sharedpref" path="sms_history_cursor_v2.xml" />
+</full-backup-content>

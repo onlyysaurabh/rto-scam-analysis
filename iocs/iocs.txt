@@ -1,0 +1,113 @@
+# Defanged IOCs — Mparivahan NextGen Campaign (2026-12-06)
+# Static and passive OSINT only. Do NOT fetch malicious URLs or probe endpoints.
+# To refang: replace [.] with . and hxxp with http.
+
+## URLs / Domains (Confirmed in delivery chain or APK)
+hxxps://shorturl[.]ly/Mparivahaan-Live
+hxxps://reappget[.]taild916b9[.]ts[.]net/s/YIIWXxsuqmVNWgUb
+hxxps://ghostx-panel-default-rtdb[.]firebaseio[.]com
+ghostx-panel[.]firebasestorage[.]app
+hxxps://appassets[.]shelltemplate[.]internal/upgrade-template/index.html   # Internal Stage-1 WebView whitelist marker
+
+## Firebase / Google Project Identifiers (Stage 2 res/values/strings.xml)
+project_id=ghostx-panel
+gcm_defaultSenderId=407145950785
+google_app_id=1:407145950785:android:e80dffb1beeab689fea0c0
+default_web_client_id=407145950785-at7kjj892ouaqpiuliv64bi9n65k5cgb.apps.googleusercontent.com
+google_api_key=AIzaSyB2eDre6O_WIEpCwek8Ff-vRb15m-oTAQc
+
+## Android Package & Namespace Indicators
+net.cobalt.note.app                     # Stage 1 outer dropper ("Mparivahan NextGen")
+ayc.npxpndk.oyjnxuesz                   # Stage 2 packed child APK
+com.veltrix.documents                   # Stage 2 component/authenticator namespace & custom permission prefix
+com.shell.template                      # Stage 1 original Kotlin template package prefix
+androidx.graphics.drawable.roboto.provider.MeProvider   # Suspicious Stage 2 ContentProvider masquerading under AndroidX
+
+## File Hashes (SHA-256)
+b26d3de8cd939b6441b4218da50c7f91437ea104a76cf11a72cf6be7ce3cb539  Mparivahan_NextGen.apk
+42f22ca90d106b59dee88b35f63f22162b3f80518a416a5efee53c2fa96ed3d0  payload/sad2s.apk
+dd4b5983ebff4c92d06e7961d86e1e42b0167f54c4f3951aeeb40d75124c06bc  assets/qod10nsx.zip
+
+## File Hashes (SHA-1)
+9bbd5a13687b0704fb656d6e738e1d92832b088a  Mparivahan_NextGen.apk
+1404c2ff82c726e6754ee6c10b49992e5f839d79  payload/sad2s.apk
+0318a035fbf96a8a8af4e0b2bcbf03e27bbee0cd  assets/qod10nsx.zip
+
+## File Hashes (MD5)
+0a0d0c26b8f88f34651cba3559e4c2f2  Mparivahan_NextGen.apk
+e78b791a32c0fb5edcdaf63379200964  payload/sad2s.apk
+6d0595c9b91969f7d369925806a61326  assets/qod10nsx.zip
+
+## Signing Certificate Fingerprints (SHA-256)
+49:26:82:F8:77:60:7E:E9:9D:F2:DD:D2:BD:59:53:FD:72:7B:DF:6E:19:D3:97:DE:9D:BB:AF:D5:82:BC:AD:75  Stage 1 KEY3_KEY.RSA (CN=np, OU=np, O=np, L=南京, ST=江苏, C=中国)
+62:15:F0:0B:AA:4B:F1:8B:AB:57:92:FC:79:6B:FC:55:55:91:72:40:F1:4F:7C:7E:67:2D:95:68:88:D7:5C:96  Stage 2 FORCE_DY.RSA (CN=editor)
+
+## Lure Details (Reported SMS Phishing)
+fine=INR 2000
+pretext=Verify Owner detail by paying INR 1 - refundable within 24 hours
+
+## On-Device & Behavioral Indicators
+vpn_address=10.99.0.1/32
+vpn_route=0.0.0.0/0
+paths=<dataDir>/dpt-libs/<isa>/lib830f622c2304076e.so
+paths=<cacheDir>/shell-runtime/{active,staging,obsolete}/.payload-id
+paths=<cacheDir>/payload-vault/ , vault-config.json , upgrade-template/index.html , payload/sad2s.apk
+prefs=shell_install_operation , shell_vpn_protected_package , shell_stats_reporter , shell_stats_outbox , shell_stats_device
+prefs_stage2=sms_history_cursor_v2.xml
+db_stage2=sms_v2_outbox.db (and -wal, -shm)
+native_lib=libhev-socks5-server.so
+job_id=7101  # SystemFactory stats uploader
+
+## Cryptographic / Packer / Framework Signatures
+vault_payload_key=5QKa9iQBGMHfPjm/mjPmK1G6TxLtjrySIcWFGmcEUTE=
+vault_payload_asset=qod10nsx.zip
+layer_headers=CRLX v1 (SHA-256(key+"|crlx-v1") XOR IV1) -> SVLT v2 (key XOR IV2)
+dpt_assets=assets/meta/shard.cfg , manifest.cfg , values.dat , assets/files/strings_v5.cfg , assets/d_shell_data_001 , assets/OoooooOooo
+packer_string=dpt-shell seem not working.
+native_pack_project=luoyesiqiu/dpt-shell
+native_socks5_project=heiher/hev-socks5-server
+
+## Tailscale Delivery Siblings (Passive CT/DoH 2026-12-06 — IPs are shared NetActuate Funnel edge)
+apperst[.]taild916b9[.]ts[.]net
+reappdev[.]taild916b9[.]ts[.]net
+# Edge IPs observed (shared Funnel infrastructure, not actor origin):
+ipv4=209[.]177[.]145[.]97    # apperst, reappdev (NetActuate / VR-NY-CLOUD-01)
+ipv4=209[.]177[.]145[.]192   # apperst, reappdev
+ipv4=185[.]40[.]234[.]37     # reappget (NetActuate / EU-HOSTVIRTUAL-234)
+ipv4=185[.]40[.]234[.]172    # reappget
+ipv4=185[.]40[.]234[.]210    # reappget
+ipv6=2607:f740:f::67         # apperst, reappdev (NETACTUATE-IPV6)
+ipv6=2607:f740:f::b31        # apperst, reappdev
+ipv6=2a00:dd80:20::ae9       # reappget (NETACTUATE-FRANKFURT)
+ipv6=2a00:dd80:20::e3d       # reappget
+ipv6=2a00:dd80:20::274       # reappget
+ct_sha256=5698e4371bcf0aa8ff35488513536c841161ffe6702e370a56782ef00f18d595  apperst leaf
+ct_sha256=e130112c9a5d8e293521962be89347c1566edda7deb0ab9a341b9fda21480714  reappget leaf
+ct_sha256=dc2a2972bfb751632a2c210588ef3682d27e6bb159beca2854d50be19a0217ce  reappdev leaf
+
+## Ecosystem Pivots (From public GhostX/NexusPanel research — NOT directly observed in this sample)
+hxxps://nexus-systemm[.]com/api/
+hxxps://nexus-panel[.]in/api/
+hxxps://api[.]cloudsettle[.]org
+hxxps://api[.]cloudsettle[.]org/pin-data
+2ie5ks[.]top
+ln[.]run/h441h
+192[.]238[.]176[.]121:9999
+firebase_project=andromeda-d389d
+native_lib=libnetbridge.so
+asset=assets/isti52q4
+sha256=f9d038f29691afe4620bcd0e8b1447ef5f11c40da4813f2c70df3af8accac983  sibling stage-1 (net.mobile.finance)
+sha256=fc994316821cdba056962580cd9874a6eb80b9083575970ea540c064e531981  sibling stage-2 (com.veltrix.connect)
+
+## Pass 3 Discovery Leads (urlscan filename:Mparivahan* AND date:>2026-11-06 — unverified campaign pivots)
+hxxps://echallan-traffic[.]live/IN
+hxxps://cute-meerkat-c97370[.]netlify[.]app/mParivahan1[.]apk
+hxxps://getchallan[.]short[.]gy/veh4
+hxxps://getchallan[.]short[.]gy/veh3
+gujaratupdate[.]in
+hxxps://mparivahan-securechallan[.]app
+hxxps://mparivahanechallangov[.]info
+hxxps://mparivahanechallansgov[.]xyz
+hxxps://parrivahansewa[.]com/e-challan-parivahan/
+hxxps://github[.]com/memerhekjej/apk2/releases/download/apk/Mparivahan[.]apk
+hxxps://github[.]com/parkerhereji/apk/releases/download/apk/Mparivahan[.]apk

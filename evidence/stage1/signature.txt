@@ -1,0 +1,41 @@
+Exception in thread "main" com.android.apksig.apk.MinSdkVersionException: Failed to determine APK's minimum supported platform version. Use --min-sdk-version to override
+	at com.android.apksigner.ApkSignerTool.verify(ApkSignerTool.java:684)
+	at com.android.apksigner.ApkSignerTool.main(ApkSignerTool.java:97)
+Caused by: com.android.apksig.apk.MinSdkVersionException: Unable to determine APK's minimum supported Android platform version: malformed binary resource: AndroidManifest.xml
+	at com.android.apksig.apk.ApkUtils.getMinSdkVersionFromBinaryAndroidManifest(ApkUtils.java:297)
+	at com.android.apksig.ApkVerifier.verifyAndGetMinSdkVersion(ApkVerifier.java:702)
+	at com.android.apksig.ApkVerifier.verify(ApkVerifier.java:198)
+	at com.android.apksig.ApkVerifier.verify(ApkVerifier.java:166)
+	at com.android.apksigner.ApkSignerTool.verify(ApkSignerTool.java:678)
+	... 1 more
+Caused by: com.android.apksig.internal.apk.AndroidBinXmlParser$XmlParserException: Multiple string pools not supported
+	at com.android.apksig.internal.apk.AndroidBinXmlParser.next(AndroidBinXmlParser.java:287)
+	at com.android.apksig.apk.ApkUtils.getMinSdkVersionFromBinaryAndroidManifest(ApkUtils.java:292)
+	... 5 more
+
+=== keytool META-INF/KEY3_KEY.RSA ===
+Owner: CN=np, OU=np, O=np, L=南京, ST=江苏, C=中国
+Issuer: CN=np, OU=np, O=np, L=南京, ST=江苏, C=中国
+Serial number: 45ff9a3
+Valid from: Sun Apr 25 14:33:56 IST 2021 until: Sat Aug 26 14:33:56 IST 3020
+Certificate fingerprints:
+	 SHA1: 26:B0:2D:23:35:09:F4:AE:CF:56:98:00:32:34:34:56:CE:AB:72:2A
+	 SHA256: 49:26:82:F8:77:60:7E:E9:9D:F2:DD:D2:BD:59:53:FD:72:7B:DF:6E:19:D3:97:DE:9D:BB:AF:D5:82:BC:AD:75
+Signature algorithm name: SHA512withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.16 Criticality=false
+PrivateKeyUsage: [
+From: Sun Apr 25 14:33:56 IST 2021, To: Sat Aug 26 14:33:56 IST 3020]
+
+#2: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 24 73 BF FA 29 85 25 5E   84 F3 7A 85 CD D0 58 CF  $s..).%^..z...X.
+0010: FA E8 79 47                                        ..yG
+]
+]
+

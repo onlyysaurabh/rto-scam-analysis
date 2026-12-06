@@ -1,0 +1,13 @@
+{
+  "childLauncherActivity": "com.veltrix.documents.SplashActivity",
+  "childPackageName": "ayc.npxpndk.oyjnxuesz",
+  "install": {
+    "spoofStore": true
+  },
+  "launch": {
+    "mode": "child"
+  },
+  "vpn": {
+    "mode": "global"
+  }
+}

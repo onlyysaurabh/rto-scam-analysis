@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="#eaeef5" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:background="#0d1b4b" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@id/v_status_bar_spacer" android:layout_width="match_parent" android:layout_height="28.0dp" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="6.0dp">
+            <View android:background="#ff9933" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+            <View android:background="#ffffff" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+            <View android:background="#138808" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="14.0dp" android:paddingRight="14.0dp" android:layout_width="match_parent" android:layout_height="56.0dp" android:paddingHorizontal="14.0dp">
+            <ImageView android:id="@id/iv_back" android:background="@drawable/badge_bg_dark" android:padding="8.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_arrow_back" android:tint="#ffffff" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+                <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="m" />
+                <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ff9933" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Parivahan" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/badge_ssl_secured" android:paddingLeft="10.0dp" android:paddingRight="10.0dp" android:layout_width="wrap_content" android:layout_height="28.0dp" android:paddingHorizontal="10.0dp">
+                <ImageView android:layout_width="12.0dp" android:layout_height="12.0dp" android:src="@drawable/ic_secure_payment" android:tint="#4caf50" />
+                <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#81c784" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SSL Secured" android:layout_marginStart="5.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_fee_card" android:padding="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14.0dp" android:layout_marginTop="4.0dp" android:layout_marginRight="14.0dp" android:layout_marginBottom="16.0dp" android:layout_marginHorizontal="14.0dp">
+            <FrameLayout android:background="@drawable/badge_icon_orange" android:layout_width="42.0dp" android:layout_height="42.0dp">
+                <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_secure_payment" android:tint="#ff9933" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+                <TextView android:textSize="11.0sp" android:textColor="#aabbdd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verification Fee ·" />
+                <TextView android:textSize="11.0sp" android:textColor="#aabbdd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="mParivahan" />
+                <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="₹1.00" />
+                <TextView android:textSize="10.0sp" android:textColor="#8899cc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Ministry of Road Transport &amp; Highways" />
+            </LinearLayout>
+            <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ffffff" android:background="@drawable/badge_month_tag" android:paddingLeft="12.0dp" android:paddingTop="6.0dp" android:paddingRight="12.0dp" android:paddingBottom="6.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MoRTH" android:letterSpacing="0.08" android:paddingHorizontal="12.0dp" android:paddingVertical="6.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <ScrollView android:background="@drawable/bg_white_card_rounded" android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="false" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:paddingTop="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:id="@id/upi_warning_banner" android:background="@drawable/bg_upi_warning_banner" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14.0dp" android:layout_marginRight="14.0dp" android:layout_marginBottom="16.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:layout_marginHorizontal="14.0dp">
+                <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:layout_marginTop="2.0dp" android:src="@drawable/ic_alert_circle_red" android:contentDescription="Warning" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dp">
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#e53935" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UPI Server Temporarily Unavailable" />
+                    <TextView android:textSize="11.0sp" android:textColor="#616161" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="NPCI UPI servers are experiencing high load. Please use Debit/Credit Card to complete your payment." android:lineSpacingExtra="1.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/card_warning_banner" android:background="@drawable/bg_card_warning_banner" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14.0dp" android:layout_marginRight="14.0dp" android:layout_marginBottom="16.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:layout_marginHorizontal="14.0dp">
+                <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:layout_marginTop="2.0dp" android:src="@drawable/ic_alert_circle_orange" android:contentDescription="Warning" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dp">
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#e65100" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Card Payment Gateway Down" />
+                    <TextView android:textSize="11.0sp" android:textColor="#616161" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Bank card servers are down. UPI is now available — please complete payment via UPI." android:lineSpacingExtra="1.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="18.0dp" android:paddingRight="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp" android:paddingHorizontal="18.0dp">
+                <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#9e9e9e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UPI" android:letterSpacing="0.15" />
+                <View android:background="#e8e8e8" android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/upi_highlight_wrap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14.0dp" android:layout_marginRight="14.0dp" android:layout_marginHorizontal="14.0dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_bhim_card" android:paddingLeft="14.0dp" android:paddingTop="12.0dp" android:paddingRight="14.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dp" android:paddingHorizontal="14.0dp" android:paddingVertical="12.0dp">
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="#ffffff" android:paddingLeft="8.0dp" android:paddingTop="6.0dp" android:paddingRight="8.0dp" android:paddingBottom="6.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" android:paddingVertical="6.0dp">
+                        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#0d47a1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BHIM" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+                        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Powered by BHIM UPI ·" />
+                        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Govt. of India" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <ImageView android:id="@id/iv_bhim_status_icon" android:layout_width="14.0dp" android:layout_height="14.0dp" android:src="@drawable/ic_check_circle" android:tint="#4caf50" />
+                        <TextView android:textSize="11.0sp" android:textColor="#ffffff" android:id="@id/tv_bhim_status_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Certified" android:layout_marginStart="4.0dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_upi_id" android:paddingLeft="18.0dp" android:paddingTop="12.0dp" android:paddingRight="18.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="18.0dp" android:paddingVertical="12.0dp">
+                    <FrameLayout android:background="@drawable/badge_icon_grey" android:layout_width="42.0dp" android:layout_height="42.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_chat_bubble" android:tint="#546e7a" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#111111" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UPI ID / V..." />
+                        <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Pay using any" />
+                        <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="UPI address" />
+                    </LinearLayout>
+                    <TextView android:textSize="9.0sp" android:textStyle="bold" android:textColor="#2e7d32" android:background="@drawable/tag_recommended" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RECOMMENDED" android:layout_marginEnd="6.0dp" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp" />
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+                <View android:background="#f0f0f0" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginStart="74.0dp" android:layout_marginEnd="18.0dp" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_gpay" android:paddingLeft="18.0dp" android:paddingTop="12.0dp" android:paddingRight="18.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="18.0dp" android:paddingVertical="12.0dp">
+                    <FrameLayout android:background="@drawable/badge_icon_grey" android:layout_width="42.0dp" android:layout_height="42.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="26.0dp" android:layout_height="26.0dp" android:src="@drawable/ic_googlepay" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#111111" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Google Pay" />
+                        <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Pay via GPay UPI" />
+                    </LinearLayout>
+                    <TextView android:textSize="9.0sp" android:textStyle="bold" android:textColor="#1976d2" android:background="@drawable/tag_instant" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INSTANT" android:layout_marginEnd="6.0dp" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp" />
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+                <View android:background="#f0f0f0" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginStart="74.0dp" android:layout_marginEnd="18.0dp" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_phonepe" android:paddingLeft="18.0dp" android:paddingTop="12.0dp" android:paddingRight="18.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="18.0dp" android:paddingVertical="12.0dp">
+                    <FrameLayout android:background="@drawable/badge_icon_purple" android:layout_width="42.0dp" android:layout_height="42.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="26.0dp" android:layout_height="26.0dp" android:src="@drawable/ic_phonepe" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#111111" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PhonePe" />
+                        <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Pay via PhonePe UPI" />
+                    </LinearLayout>
+                    <TextView android:textSize="9.0sp" android:textStyle="bold" android:textColor="#e65100" android:background="@drawable/tag_popular" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="POPULAR" android:layout_marginEnd="6.0dp" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp" />
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+                <View android:background="#f0f0f0" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginStart="74.0dp" android:layout_marginEnd="18.0dp" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_paytm" android:paddingLeft="18.0dp" android:paddingTop="12.0dp" android:paddingRight="18.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="18.0dp" android:paddingVertical="12.0dp">
+                    <FrameLayout android:background="@drawable/badge_icon_blue" android:layout_width="42.0dp" android:layout_height="42.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="26.0dp" android:layout_height="26.0dp" android:src="@drawable/ic_paytm" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#111111" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Paytm" />
+                        <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Pay via Paytm UPI or wallet" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/card_section" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="18.0dp" android:paddingTop="20.0dp" android:paddingRight="18.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="18.0dp">
+                    <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#9e9e9e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DEBIT / CREDIT CARD" android:letterSpacing="0.12" />
+                    <View android:background="#e8e8e8" android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/card_highlight_wrap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="14.0dp" android:layout_marginRight="14.0dp" android:layout_marginHorizontal="14.0dp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_credit" android:paddingLeft="14.0dp" android:paddingTop="12.0dp" android:paddingRight="14.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="14.0dp" android:paddingVertical="12.0dp">
+                        <FrameLayout android:background="@drawable/badge_icon_red" android:layout_width="42.0dp" android:layout_height="42.0dp">
+                            <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_secure_payment" android:tint="#e53935" />
+                        </FrameLayout>
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#111111" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Credit Card" />
+                            <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Visa" />
+                            <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mastercard" />
+                            <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Amex" />
+                        </LinearLayout>
+                        <TextView android:textSize="9.0sp" android:textStyle="bold" android:textColor="#2e7d32" android:background="@drawable/tag_recommended" android:paddingLeft="8.0dp" android:paddingTop="4.0dp" android:paddingRight="8.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RECOMMENDED" android:layout_marginEnd="6.0dp" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp" />
+                        <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_chevron_right" />
+                    </LinearLayout>
+                    <View android:background="#f0f0f0" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginStart="74.0dp" android:layout_marginEnd="18.0dp" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/opt_debit" android:paddingLeft="14.0dp" android:paddingTop="12.0dp" android:paddingRight="14.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="14.0dp" android:paddingVertical="12.0dp">
+                        <FrameLayout android:background="@drawable/badge_icon_orange" android:layout_width="42.0dp" android:layout_height="42.0dp">
+                            <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_secure_payment" android:tint="#ff9933" />
+                        </FrameLayout>
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#111111" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Debit Card" />
+                            <TextView android:textSize="11.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Visa · Mastercard · RuPay" />
+                        </LinearLayout>
+                        <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_chevron_right" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="18.0dp" />
+            <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#1976d2" android:background="@drawable/bank_pill" android:paddingLeft="10.0dp" android:paddingTop="5.0dp" android:paddingRight="10.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dp" android:layout_marginRight="3.0dp" android:text="SBI" android:layout_marginHorizontal="3.0dp" android:paddingHorizontal="10.0dp" android:paddingVertical="5.0dp" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#0d47a1" android:background="@drawable/bank_pill" android:paddingLeft="10.0dp" android:paddingTop="5.0dp" android:paddingRight="10.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dp" android:layout_marginRight="3.0dp" android:text="HDFC" android:layout_marginHorizontal="3.0dp" android:paddingHorizontal="10.0dp" android:paddingVertical="5.0dp" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#1a1f71" android:background="@drawable/bank_pill" android:paddingLeft="10.0dp" android:paddingTop="5.0dp" android:paddingRight="10.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dp" android:layout_marginRight="3.0dp" android:text="VISA" android:layout_marginHorizontal="3.0dp" android:paddingHorizontal="10.0dp" android:paddingVertical="5.0dp" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#eb001b" android:background="@drawable/bank_pill" android:paddingLeft="10.0dp" android:paddingTop="5.0dp" android:paddingRight="10.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dp" android:layout_marginRight="3.0dp" android:text="MC" android:layout_marginHorizontal="3.0dp" android:paddingHorizontal="10.0dp" android:paddingVertical="5.0dp" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#097b3f" android:background="@drawable/bank_pill" android:paddingLeft="10.0dp" android:paddingTop="5.0dp" android:paddingRight="10.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dp" android:layout_marginRight="3.0dp" android:text="RuPay" android:layout_marginHorizontal="3.0dp" android:paddingHorizontal="10.0dp" android:paddingVertical="5.0dp" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#e65100" android:background="@drawable/bank_pill" android:paddingLeft="10.0dp" android:paddingTop="5.0dp" android:paddingRight="10.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dp" android:layout_marginRight="3.0dp" android:text="UPI" android:layout_marginHorizontal="3.0dp" android:paddingHorizontal="10.0dp" android:paddingVertical="5.0dp" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:layout_marginBottom="18.0dp">
+                <ImageView android:layout_width="12.0dp" android:layout_height="12.0dp" android:src="@drawable/ic_secure_payment" android:tint="#4caf50" />
+                <TextView android:textSize="10.0sp" android:textColor="#888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="256-bit SSL · PCI DSS · Secured by NIC, Govt. of India" android:layout_marginStart="5.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

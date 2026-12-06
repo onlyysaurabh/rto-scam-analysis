@@ -1,0 +1,19 @@
+Archive:  Mparivahan_NextGen.apk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+   905268  2021-03-24 23:34   classes.dex
+ 56866403  2024-08-12 14:50   AndroidManifest.xml
+     1792  2023-03-13 00:40   resources.arsc
+    17212  2024-01-15 00:11   classes2.dex
+     6359  2019-03-26 07:38   res/mipmap-hdpi/ic_launcher_payload.png
+     2855  2022-07-09 11:17   res/mipmap-mdpi/ic_launcher_payload.png
+     9978  2025-06-09 11:41   res/mipmap-xhdpi/ic_launcher_payload.png
+    18158  2023-10-09 23:46   res/mipmap-xxhdpi/ic_launcher_payload.png
+    28125  2023-07-04 17:24   res/mipmap-xxxhdpi/ic_launcher_payload.png
+ 10551804  2024-04-20 18:01   assets/qod10nsx.zip
+     1345  2026-05-05 20:26   DebugProbesKt.bin
+     1237  2026-05-05 20:26   META-INF/KEY3_KEY.SF
+     1363  2026-05-05 20:26   META-INF/KEY3_KEY.RSA
+     1110  2026-05-05 20:26   META-INF/MANIFEST.MF
+---------                     -------
+ 68413009                     14 files

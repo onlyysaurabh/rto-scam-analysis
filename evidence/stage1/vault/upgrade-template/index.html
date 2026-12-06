@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Google Play</title>
+<script>
+(function () {
+  /* Early theme hint. Shell also sets data-theme from uiMode. */
+  try {
+    var rt = window.__SHELL_RUNTIME__;
+    if (rt && typeof rt.darkMode === "boolean") {
+      document.documentElement.setAttribute("data-theme", rt.darkMode ? "dark" : "light");
+      return;
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="style.css" />
+<script>window.__SHELL_LOCALE__="en";</script>
+</head>
+<body>
+<script>
+(function () {
+  /* Re-sync after shell runtime inject. */
+  try {
+    var rt = window.__SHELL_RUNTIME__;
+    if (rt && typeof rt.darkMode === "boolean") {
+      document.documentElement.setAttribute("data-theme", rt.darkMode ? "dark" : "light");
+    }
+  } catch (e) {}
+})();
+</script>
+
+<div id="update-screen">
+  <header class="header">
+    <img src="Google_Play.png" alt="Google Play" />
+  </header>
+  <main class="main-content">
+    <h1 id="updateTitle">Update Available</h1>
+    <p id="updateSubtitle" class="subtitle">To use this app, download the latest version.</p>
+
+    <section class="app-info">
+      <img id="app-logo-main" src="" alt="" />
+      <div class="app-details">
+        <div id="app-name-main">App</div>
+        <div id="app-size-main"></div>
+      </div>
+    </section>
+
+    <section class="whats-new">
+      <h2 id="whatsNewTitle">What's new</h2>
+      <p class="last-updated" id="whatsNewDate"></p>
+      <p id="whatsNewBody"></p>
+    </section>
+
+    <div class="action-buttons">
+      <button id="more-info-btn" class="button" type="button">More Info</button>
+      <button id="update-btn" class="button" type="button">Update</button>
+    </div>
+
+    <div id="more-info-section">
+      <strong>Permissions required:</strong><br>
+      • Internet access<br>
+      • Install unknown apps<br>
+      • Storage access (Android 9 and below)
+    </div>
+
+    <div class="divider"></div>
+
+    <section class="ratings-section">
+      <h2 id="ratingsTitle">Ratings and reviews</h2>
+      <p id="ratingsSubtitle" class="description"></p>
+      <div class="ratings-container">
+        <div class="ratings-summary">
+          <div id="ratingScore" class="score">4.7</div>
+          <div id="ratingStars" class="stars" aria-hidden="true"></div>
+          <div id="ratingCount" class="review-count"></div>
+        </div>
+        <div id="ratingBars" class="ratings-bars"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="installer-screen" class="hidden">
+  <div class="installer-top">
+    <svg id="animated-loader" viewBox="0 0 100 100" aria-hidden="true">
+      <g>
+        <circle cx="50" cy="20" r="10" fill="#4285F4"/>
+        <circle cx="80" cy="40" r="6" fill="#F4B400"/>
+        <circle cx="65" cy="85" r="7" fill="#FDBA2D"/>
+        <circle cx="40" cy="75" r="3" fill="#FDBA2D"/>
+        <circle cx="20" cy="45" r="8" fill="#73A8F7"/>
+        <circle cx="35" cy="25" r="5" fill="#CCCCCC"/>
+        <circle cx="25" cy="70" r="2" fill="#00875A"/>
+        <circle cx="20" cy="45" r="4" fill="#FFFFFF"/>
+        <circle cx="35" cy="25" r="2" fill="#FFFFFF"/>
+      </g>
+    </svg>
+
+    <div class="installer-content">
+      <div class="installer-app-info">
+        <img id="app-logo-installer" src="" alt="" />
+        <span id="app-name-installer">App</span>
+      </div>
+      <p id="install-status">Preparing application...</p>
+      <div id="progress-indeterminate" class="progress-bar-indeterminate-container">
+        <div class="progress-bar-indeterminate"></div>
+      </div>
+      <div id="progress-determinate" class="progress-bar-determinate-container hidden">
+        <div id="progress-bar-fill" class="progress-bar-determinate"></div>
+      </div>
+      <div id="install-percent" class="hidden"></div>
+      <p id="failure-message"></p>
+    </div>
+  </div>
+  <footer class="installer-footer">
+    <img src="Google_Play.png" alt="Google Play" />
+  </footer>
+</div>
+
+<script>
+  window.__SHELL_BOOTSTRAP__ = null;
+</script>
+<script src="../shared/i18n-runtime.js"></script>
+<script src="../shared/i18n-catalog.js"></script>
+<script src="i18n.js"></script>
+<script src="../shared/shell-web-channel.js"></script>
+<script src="../shared/install-state.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  try {
+    var rt = window.__SHELL_RUNTIME__;
+    if (rt && typeof rt.darkMode === "boolean") {
+      document.documentElement.setAttribute("data-theme", rt.darkMode ? "dark" : "light");
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

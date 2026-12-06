@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/root_card_payment" android:background="#0a1f3f" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/v_status_bar_spacer" android:background="#0a1f3f" android:layout_width="match_parent" android:layout_height="0.0dp" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="#0a1f3f" android:layout_width="match_parent" android:layout_height="56.0dp" android:paddingStart="14.0dp" android:paddingEnd="16.0dp">
+        <FrameLayout android:id="@id/iv_back" android:background="@drawable/bg_back_circle" android:focusable="true" android:clickable="true" android:layout_width="36.0dp" android:layout_height="36.0dp">
+            <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_arrow_back_white" />
+        </FrameLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+            <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="m" />
+            <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#f4511e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Parivahan" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_ssl_pill" android:layout_width="wrap_content" android:layout_height="28.0dp" android:paddingStart="10.0dp" android:paddingEnd="10.0dp">
+            <ImageView android:layout_width="12.0dp" android:layout_height="12.0dp" android:src="@drawable/ic_shield_green" />
+            <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#22c55e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SSL Secured" android:layout_marginStart="4.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <ScrollView android:id="@id/sv_card_payment" android:background="#0a1f3f" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="true" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_verification_fee_card" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp">
+                <FrameLayout android:background="@drawable/bg_orange_rounded" android:layout_width="46.0dp" android:layout_height="46.0dp">
+                    <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_card_white" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textSize="12.0sp" android:textColor="#90b4d8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verification Fee · " />
+                        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="m" />
+                        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#f4511e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Parivahan" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹" />
+                        <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1.00" />
+                    </LinearLayout>
+                    <TextView android:textSize="10.0sp" android:textColor="#6b8ead" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Ministry of Road Transport\n&amp; Highways" android:lineSpacingExtra="1.0dp" />
+                </LinearLayout>
+                <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#8badc8" android:background="@drawable/bg_morth_pill" android:paddingTop="5.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MoRTH" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@drawable/bg_white_top_rounded" android:paddingTop="24.0dp" android:paddingBottom="30.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+                <FrameLayout android:background="@drawable/bg_card_visual" android:layout_width="match_parent" android:layout_height="210.0dp" android:layout_marginBottom="4.0dp" android:elevation="6.0dp">
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ffffffcc" android:id="@id/tv_card_type_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.0dp" android:text="CREDIT CARD" android:layout_marginStart="22.0dp" android:letterSpacing="0.15" />
+                    <ImageView android:layout_gravity="end|top" android:id="@id/iv_card_visual_logo" android:visibility="gone" android:layout_width="56.0dp" android:layout_height="36.0dp" android:layout_marginTop="16.0dp" android:scaleType="fitEnd" android:contentDescription="Card network" android:layout_marginEnd="22.0dp" />
+                    <View android:background="@drawable/bg_chip_gold" android:layout_width="44.0dp" android:layout_height="32.0dp" android:layout_marginTop="44.0dp" android:layout_marginStart="22.0dp" />
+                    <LinearLayout android:layout_gravity="start|center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:layout_marginStart="22.0dp">
+                        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/tv_card_visual_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="••••   ••••   ••••   ••••" android:fontFamily="monospace" android:letterSpacing="0.06" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dp" android:layout_marginStart="22.0dp" android:layout_marginEnd="22.0dp">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="9.0sp" android:textColor="#ffffff99" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CARD HOLDER" android:letterSpacing="0.1" />
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/tv_card_visual_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="YOUR NAME" android:letterSpacing="0.04" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="end" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <TextView android:textSize="9.0sp" android:textColor="#ffffff99" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EXPIRES" android:letterSpacing="0.1" />
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/tv_card_visual_expiry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="MM/YY" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </FrameLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp">
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/tab_debit" android:background="@drawable/bg_card_tab_unselected" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="50.0dp" android:layout_weight="1.0" android:layout_marginEnd="6.0dp">
+                        <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_card_grey" />
+                        <TextView android:textSize="14.0sp" android:textColor="#757575" android:id="@id/tv_tab_debit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Debit Card" android:layout_marginStart="8.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/tab_credit" android:background="@drawable/bg_card_tab_selected" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="50.0dp" android:layout_weight="1.0" android:layout_marginStart="6.0dp">
+                        <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_card_blue" />
+                        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#1e40af" android:id="@id/tv_tab_credit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Credit Card" android:layout_marginStart="8.0dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp">
+                    <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#616161" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CARD INFORMATION" android:letterSpacing="0.08" />
+                    <View android:background="#e0e0e0" android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+                    <ImageView android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/ic_card_grey" />
+                    <TextView android:textSize="13.0sp" android:textColor="#424242" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Card Number" android:layout_marginStart="6.0dp" />
+                    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#f4511e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:layout_marginStart="3.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ll_number_box" android:background="@drawable/bg_input_field" android:layout_width="match_parent" android:layout_height="54.0dp" android:layout_marginTop="8.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                    <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_card_grey" />
+                    <EditText android:textSize="16.0sp" android:textColor="#212121" android:textColorHint="#bdbdbd" android:id="@id/et_number" android:background="@null" android:layout_width="0.0dp" android:layout_height="match_parent" android:hint="0000  0000  0000  0000" android:maxLength="19" android:layout_weight="1.0" android:inputType="number" android:layout_marginStart="12.0dp" />
+                    <ImageView android:id="@id/iv_card_network_logo" android:visibility="gone" android:layout_width="40.0dp" android:layout_height="24.0dp" android:scaleType="fitCenter" android:contentDescription="Card network" android:layout_marginStart="8.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+                    <ImageView android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/ic_person_grey" />
+                    <TextView android:textSize="13.0sp" android:textColor="#424242" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cardholder Name" android:layout_marginStart="6.0dp" />
+                    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#f4511e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:layout_marginStart="3.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ll_name_box" android:background="@drawable/bg_input_field" android:layout_width="match_parent" android:layout_height="54.0dp" android:layout_marginTop="8.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                    <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_person_grey" />
+                    <EditText android:textSize="16.0sp" android:textColor="#212121" android:textColorHint="#bdbdbd" android:id="@id/et_name" android:background="@null" android:layout_width="0.0dp" android:layout_height="match_parent" android:hint="NAME AS ON CARD" android:layout_weight="1.0" android:inputType="textCapCharacters" android:layout_marginStart="12.0dp" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <ImageView android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/ic_calendar_grey" />
+                        <TextView android:textSize="13.0sp" android:textColor="#424242" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Expiry" android:layout_marginStart="6.0dp" />
+                        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#f4511e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:layout_marginStart="3.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+                        <ImageView android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/ic_lock_grey" />
+                        <TextView android:textSize="13.0sp" android:textColor="#424242" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CVV" android:layout_marginStart="6.0dp" />
+                        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#f4511e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:layout_marginStart="3.0dp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ll_expiry_box" android:background="@drawable/bg_input_field" android:layout_width="0.0dp" android:layout_height="54.0dp" android:layout_weight="1.0" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                        <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_calendar_grey" />
+                        <EditText android:textSize="16.0sp" android:textColor="#212121" android:textColorHint="#bdbdbd" android:id="@id/et_expiry" android:background="@null" android:layout_width="0.0dp" android:layout_height="match_parent" android:hint="MM / YY" android:maxLength="5" android:layout_weight="1.0" android:inputType="number" android:layout_marginStart="12.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ll_cvv_box" android:background="@drawable/bg_input_field" android:layout_width="0.0dp" android:layout_height="54.0dp" android:layout_weight="1.0" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:layout_marginStart="12.0dp">
+                        <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_lock_grey" />
+                        <EditText android:textSize="16.0sp" android:textColor="#212121" android:textColorHint="#bdbdbd" android:id="@id/et_cvv" android:background="@null" android:layout_width="0.0dp" android:layout_height="match_parent" android:hint="• • •" android:maxLength="3" android:layout_weight="1.0" android:inputType="numberPassword" android:layout_marginStart="12.0dp" />
+                        <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_eye_grey" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:background="#eeeeee" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="22.0dp" />
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:layout_marginBottom="8.0dp">
+                    <CheckBox android:id="@id/cb_save_card" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#1565c0" />
+                    <TextView android:textSize="12.0sp" android:textColor="#616161" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Securely save this card for faster future payments. Your card details are encrypted and stored safely." android:layout_weight="1.0" android:lineSpacingExtra="2.0dp" android:layout_marginStart="6.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/btn_pay" android:background="@drawable/bg_orange_pay_button" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="58.0dp" android:layout_marginTop="12.0dp" android:elevation="4.0dp">
+                    <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_lock_white" />
+                    <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pay ₹1.00 Securely" android:layout_marginStart="10.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp">
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#1a237e" android:background="@drawable/bank_pill_red" android:paddingTop="5.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="VISA" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" />
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#e53935" android:background="@drawable/bank_pill_red" android:paddingTop="5.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MC" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" android:layout_marginStart="6.0dp" />
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#0d47a1" android:background="@drawable/bank_pill_red" android:paddingTop="5.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RuPay" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" android:layout_marginStart="6.0dp" />
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#2e7d32" android:background="@drawable/bank_pill_red" android:paddingTop="5.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3D Secure" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" android:layout_marginStart="6.0dp" />
+                    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#2e7d32" android:background="@drawable/bank_pill_red" android:paddingTop="5.0dp" android:paddingBottom="5.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PCI DSS" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" android:layout_marginStart="6.0dp" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp">
+                    <ImageView android:layout_width="12.0dp" android:layout_height="12.0dp" android:src="@drawable/ic_shield_green" />
+                    <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#22c55e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="256-bit SSL · PCI DSS" android:layout_marginStart="5.0dp" />
+                    <TextView android:textSize="11.0sp" android:textColor="#9e9e9e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" · Secured by NIC, Govt. of India" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

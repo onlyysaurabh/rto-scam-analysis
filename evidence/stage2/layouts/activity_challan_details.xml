@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="#f4f6f8" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/v_status_bar_spacer" android:background="#f4f6f8" android:layout_width="match_parent" android:layout_height="0.0dp" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="true" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:padding="20.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="horizontal" android:background="@drawable/bg_card_warning_banner" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:layout_marginTop="2.0dp" android:src="@drawable/ic_alert_circle_orange" android:contentDescription="Warning" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#e65100" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="App Server Temporarily Down" />
+                    <TextView android:textSize="13.0sp" android:textColor="#5d4037" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="Due to high traffic on mParivahan servers, the app is unable to process challan payments right now. Please use our website to view full details and pay your challans instantly." android:lineSpacingExtra="2.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22.0dp">
+                <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_check_green" android:contentDescription="Check" />
+                <TextView android:textSize="14.0sp" android:textColor="#212121" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Your verification is confirmed &amp; vehicle records saved" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+                <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_check_green" android:contentDescription="Check" />
+                <TextView android:textSize="14.0sp" android:textColor="#212121" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Pay all pending challans directly on the website" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+                <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_check_green" android:contentDescription="Check" />
+                <TextView android:textSize="14.0sp" android:textColor="#212121" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="App server will be restored within 2–4 hours" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_redirect_card" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26.0dp">
+                <FrameLayout android:background="@drawable/bg_redirect_thumb" android:layout_width="62.0dp" android:layout_height="92.0dp">
+                    <ImageView android:layout_gravity="center" android:layout_width="28.0dp" android:layout_height="28.0dp" android:src="@drawable/ic_check_green" android:contentDescription="thumb" />
+                </FrameLayout>
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffff" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="REDIRECTING TO WEBSITE IN" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:letterSpacing="0.05" />
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <TextView android:textSize="42.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/tv_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5" />
+                    <TextView android:textSize="11.0sp" android:textColor="#b0bec5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="seconds" />
+                </LinearLayout>
+            </LinearLayout>
+            <Button android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/btn_open_website" android:background="@drawable/bg_orange_pay_button" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="18.0dp" android:text="🌐  Open Challan Website Now  →" android:textAllCaps="false" />
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+                <ImageView android:layout_width="14.0dp" android:layout_height="14.0dp" android:src="@drawable/ic_check_green" android:contentDescription="verified" />
+                <TextView android:textSize="12.0sp" android:textColor="#607d8b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Official mParivahan Portal · Available 24/7" android:layout_marginStart="6.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
