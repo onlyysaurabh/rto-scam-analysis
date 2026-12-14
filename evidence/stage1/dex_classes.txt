@@ -1,40 +1,3 @@
-2026-12-06 18:53:03.295 +05:30 | DEBUG    | androguard.core.dex:__init__:8331 - DEX None None None
-2026-12-06 18:53:03.296 +05:30 | DEBUG    | androguard.core.dex:__init__:511 - HeaderItem
-2026-12-06 18:53:03.297 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'HEADER_ITEM'
-2026-12-06 18:53:03.297 +05:30 | DEBUG    | androguard.core.dex:__init__:511 - HeaderItem
-2026-12-06 18:53:03.297 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'HEADER_ITEM'. Required time 0:00.0006
-2026-12-06 18:53:03.297 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'MAP_LIST'
-2026-12-06 18:53:03.297 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'MAP_LIST'. Required time 0:00.0000
-2026-12-06 18:53:03.297 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'STRING_DATA_ITEM'
-2026-12-06 18:53:03.300 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'STRING_DATA_ITEM'. Required time 0:00.0026
-2026-12-06 18:53:03.301 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'STRING_ID_ITEM'
-2026-12-06 18:53:03.302 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'STRING_ID_ITEM'. Required time 0:00.0011
-2026-12-06 18:53:03.302 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'TYPE_ID_ITEM'
-2026-12-06 18:53:03.303 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'TYPE_ID_ITEM'. Required time 0:00.0007
-2026-12-06 18:53:03.303 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'FIELD_ID_ITEM'
-2026-12-06 18:53:03.305 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'FIELD_ID_ITEM'. Required time 0:00.0020
-2026-12-06 18:53:03.305 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'TYPE_LIST'
-2026-12-06 18:53:03.306 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'TYPE_LIST'. Required time 0:00.0008
-2026-12-06 18:53:03.306 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'PROTO_ID_ITEM'
-2026-12-06 18:53:03.307 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'PROTO_ID_ITEM'. Required time 0:00.0011
-2026-12-06 18:53:03.307 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'METHOD_ID_ITEM'
-2026-12-06 18:53:03.313 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'METHOD_ID_ITEM'. Required time 0:00.0058
-2026-12-06 18:53:03.313 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'CLASS_DATA_ITEM'
-2026-12-06 18:53:03.321 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'CLASS_DATA_ITEM'. Required time 0:00.0073
-2026-12-06 18:53:03.321 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'DEBUG_INFO_ITEM'
-2026-12-06 18:53:03.321 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'DEBUG_INFO_ITEM'. Required time 0:00.0003
-2026-12-06 18:53:03.321 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'CODE_ITEM'
-2026-12-06 18:53:03.324 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'CODE_ITEM'. Required time 0:00.0032
-2026-12-06 18:53:03.324 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'ANNOTATION_ITEM'
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'ANNOTATION_ITEM'. Required time 0:00.0001
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'ANNOTATION_SET_ITEM'
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'ANNOTATION_SET_ITEM'. Required time 0:00.0000
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'ENCODED_ARRAY_ITEM'
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'ENCODED_ARRAY_ITEM'. Required time 0:00.0000
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'ANNOTATIONS_DIRECTORY_ITEM'
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'ANNOTATIONS_DIRECTORY_ITEM'. Required time 0:00.0000
-2026-12-06 18:53:03.325 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'CLASS_DEF_ITEM'
-2026-12-06 18:53:03.326 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'CLASS_DEF_ITEM'. Required time 0:00.0014
 
 ########## classes.dex ##########
 classes=479  methods=2701  strings=2853
@@ -518,31 +481,6 @@ classes=479  methods=2701  strings=2853
    Lz/c;
    Lz/e;
    Lz/i;
-2026-12-06 18:53:03.331 +05:30 | DEBUG    | androguard.core.dex:__init__:8331 - DEX None None None
-2026-12-06 18:53:03.331 +05:30 | DEBUG    | androguard.core.dex:__init__:511 - HeaderItem
-2026-12-06 18:53:03.331 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'HEADER_ITEM'
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:__init__:511 - HeaderItem
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'HEADER_ITEM'. Required time 0:00.0000
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'MAP_LIST'
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'MAP_LIST'. Required time 0:00.0000
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'STRING_DATA_ITEM'
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'STRING_DATA_ITEM'. Required time 0:00.0001
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'STRING_ID_ITEM'
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'STRING_ID_ITEM'. Required time 0:00.0000
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'TYPE_ID_ITEM'
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'TYPE_ID_ITEM'. Required time 0:00.0001
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'TYPE_LIST'
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'TYPE_LIST'. Required time 0:00.0000
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'PROTO_ID_ITEM'
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'PROTO_ID_ITEM'. Required time 0:00.0000
-2026-12-06 18:53:03.332 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'METHOD_ID_ITEM'
-2026-12-06 18:53:03.333 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'METHOD_ID_ITEM'. Required time 0:00.0004
-2026-12-06 18:53:03.333 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'CLASS_DATA_ITEM'
-2026-12-06 18:53:03.333 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'CLASS_DATA_ITEM'. Required time 0:00.0006
-2026-12-06 18:53:03.333 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'CODE_ITEM'
-2026-12-06 18:53:03.334 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'CODE_ITEM'. Required time 0:00.0003
-2026-12-06 18:53:03.334 +05:30 | DEBUG    | androguard.core.dex:parse:7636 - Starting parsing map_item 'CLASS_DEF_ITEM'
-2026-12-06 18:53:03.334 +05:30 | DEBUG    | androguard.core.dex:parse:7757 - End of parsing map_item 'CLASS_DEF_ITEM'. Required time 0:00.0002
 
 ########## classes2.dex ##########
 classes=80  methods=244  strings=110

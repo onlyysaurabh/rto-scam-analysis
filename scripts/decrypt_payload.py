@@ -96,8 +96,6 @@ def main() -> None:
         asset_path = f"assets/{asset_name}"
         blob = zf.read(asset_path)
 
-    print(f"vault_payload_key (b64): {key_b64}")
-    print(f"Decoded key ({len(vault_key)} B):   {vault_key.hex()}")
     print(f"Encrypted blob ({asset_path}): {len(blob):,} bytes, magic={blob[:4]!r}")
 
     plain_zip = decrypt_vault(blob, vault_key)

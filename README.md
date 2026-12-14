@@ -17,10 +17,10 @@ Use this index to jump directly to the verified technical reports, raw static ev
 |---|---|---|
 | **[`docs/APK_ANALYSIS.md`](docs/APK_ANALYSIS.md)** | Complete Stage 1 & Stage 2 static reverse engineering, Java/AXML/ELF/layout findings, and Mermaid flow diagrams | [0. 9-Step Victim Walkthrough](docs/APK_ANALYSIS.md#0-incident-trigger--end-to-end-walkthrough-what-does-it-actually-do) · [1. Sample Metadata](docs/APK_ANALYSIS.md#1-sample-summary--build-metadata) · [2. Architecture & Component Maps](docs/APK_ANALYSIS.md#2-two-stage-architecture) · [3. Permissions Audit](docs/APK_ANALYSIS.md#3-permissions-audit--risk-analysis) · [4. Stage 1 Dropper Internals](docs/APK_ANALYSIS.md#4-stage-1-end-to-end-execution-flow-mparivahan_nextgenapk) · [5. Stage 2 DPT & Phishing UI](docs/APK_ANALYSIS.md#5-stage-2-analysis-sad2sapk--dpt-packed-payload) · [6. Reproduction & Frida Next Steps](docs/APK_ANALYSIS.md#6-reproducing-static-analysis--next-dynamic-steps) |
 | **[`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md)** | Passive OSINT (CT/DNS/RDAP/URLScan), secret exposure audit, GhostX attribution, and abuse reporting | [1. Delivery Chain](docs/INFRASTRUCTURE.md#1-delivery-chain--reported-context) · [2. Tailscale CT & Passive DNS](docs/INFRASTRUCTURE.md#2-passive-delivery-telemetry-taild916b9tsnet) · [3. Firebase Exposure Audit](docs/INFRASTRUCTURE.md#3-firebase-configuration--credential-exposure-assessment) · [4. Attribution & Pivots](docs/INFRASTRUCTURE.md#4-attribution--ecosystem-pivots) · [5. Abuse Contacts](docs/INFRASTRUCTURE.md#5-rules-of-engagement--actionable-reporting-channels) · [6. Passive Monitoring CLI](docs/INFRASTRUCTURE.md#6-passive-monitoring-reproduction) |
-| **[`iocs/iocs.txt`](iocs/iocs.txt)** | Defanged network, cryptographic, package, file-path, and ecosystem indicators | Full IOC list (URLs, SHA-256/SHA-1/MD5, X.509 certs, Firebase IDs, VPN/DB markers, pass-3 pivots) |
+| **[`iocs/iocs.txt`](iocs/iocs.txt)** | Defanged network, cryptographic, package, file-path, and ecosystem indicators | Full IOC list (URLs, SHA-256/SHA-1/MD5, X.509 certs, Firebase IDs, VPN/DB markers, pass-3/4 pivots) |
 | **[`SECURITY.md`](SECURITY.md)** | Retention boundaries, offline analysis rules, and CSIRT guidance | [Purpose & Scope](SECURITY.md#purpose--scope) · [Artifact Retention](SECURITY.md#artifact-retention-policy) · [Safe Handling](SECURITY.md#safe-handling-guidelines) · [Reporting Infrastructure](SECURITY.md#reporting-active-infrastructure) |
 | **[`scripts/`](scripts/)** | Reproducible Python tooling for manifest repair, XOR decryption, DEX inventory, and DPT entropy scanning | [`reconstruct_manifest.py`](scripts/reconstruct_manifest.py) · [`decrypt_payload.py`](scripts/decrypt_payload.py) · [`dex_inventory.py`](scripts/dex_inventory.py) · [`hunt_packed_dex.py`](scripts/hunt_packed_dex.py) |
-| **[`evidence/`](evidence/)** | Non-executable static dumps (~1.9 MB) extracted from both stages | [`hashes/`](evidence/hashes/) · [`stage1/decompiled/`](evidence/stage1/decompiled/) · [`stage1/vault/`](evidence/stage1/vault/) · [`stage2/layouts/`](evidence/stage2/layouts/) · [`stage2/dpt_stub/`](evidence/stage2/dpt_stub/) |
+| **[`evidence/`](evidence/)** | Static dumps (~1.3 MB; vault HTML/JS is attacker code — do not open in a browser) extracted from both stages | [`hashes/`](evidence/hashes/) · [`stage1/decompiled/`](evidence/stage1/decompiled/) · [`stage1/vault/`](evidence/stage1/vault/) · [`stage2/layouts/`](evidence/stage2/layouts/) · [`stage2/dpt_stub/`](evidence/stage2/dpt_stub/) |
 
 ---
 
@@ -39,7 +39,7 @@ The shortlink redirects to `hxxps://reappget[.]taild916b9[.]ts[.]net/s/YIIWXxsuq
 |---|---|---|
 | **Role** | Obfuscated Dropper & Fake Google Play Updater (`com.shell.template`) | DPT-Packed Banking Trojan, Payment Phish & SMS/Notification RAT |
 | **Package / Namespace** | `net.cobalt.note.app` ([manifest](evidence/stage1/AndroidManifest.xml)) | `ayc.npxpndk.oyjnxuesz` / `com.veltrix.documents.*` ([manifest](evidence/stage2/AndroidManifest.xml)) |
-| **Size & SDK** | `11,777,020` bytes (`minSdk 24`, `targetSdk 36`) | `11,232,709` bytes (`minSdk 23`, `targetSdk 36`; encrypted blob `10.55 MB`) |
+| **Size & SDK** | `11,777,020` bytes (`minSdk 24`, `targetSdk 36`) | `11,232,709` bytes (`minSdk 23`, `targetSdk 36`; container `assets/qod10nsx.zip`, `10.55 MB`) |
 | **SHA-256** ([hashes](evidence/hashes/sha256.txt)) | `b26d3de8cd939b6441b4218da50c7f91437ea104a76cf11a72cf6be7ce3cb539` | `42f22ca90d106b59dee88b35f63f22162b3f80518a416a5efee53c2fa96ed3d0` |
 | **Signing Certificate** | `CN=np, OU=np, O=np, L=南京, ST=江苏, C=中国` — **999-year validity** (`2021-04-25` to `3020-08-26`, [`signature.txt`](evidence/stage1/signature.txt)) | `CN=editor` — **100-year validity** (`2016-01-10` to `2115-12-17`, [`signature.txt`](evidence/stage2/signature.txt)) |
 | **ZIP Timestamp Anomaly** | **Falsified per-entry dates** spanning `2019-03-26` to `2026-05-05` across 14 entries ([`zip_listing.txt`](evidence/stage1/zip_listing.txt)) | **Uniform build** stamped `2026-12-06 06:49` across 1,194 entries ([`zip_listing.txt`](evidence/stage2/zip_listing.txt)); Gradle `8.13` / Kotlin `2.0.21` ([metadata](evidence/stage2/kotlin-tooling-metadata.json)) |
@@ -61,7 +61,7 @@ The shortlink redirects to `hxxps://reappget[.]taild916b9[.]ts[.]net/s/YIIWXxsuq
 - *Deep dive:* [`docs/APK_ANALYSIS.md#41`](docs/APK_ANALYSIS.md#41-bootstrapping--vault-cryptanalysis-startupmodel--c0299f--c0295b--c0294a) · *Decryptor:* [`scripts/decrypt_payload.py`](scripts/decrypt_payload.py)
 
 ### 3. 32-Language Commercial Fake Play Store Shell & 7-Tap Developer Backdoor
-- [`SearchMessageUtils.java`](evidence/stage1/decompiled/net/cobalt/note/app/SearchMessageUtils.java) presents an offline-rendered **"Google Play — Update Available"** WebView (`https://appassets.shelltemplate.internal/`) displaying Stage 2's icon/label, a fabricated **`4.7★` rating (`3.12M reviews`)**, light/dark theme matching, and a fake determinate progress bar (`5% → 92%` every `650 ms`; [`install-state.js`](evidence/stage1/vault/shared/install-state.js)).
+- [`SearchMessageUtils.java`](evidence/stage1/decompiled/net/cobalt/note/app/SearchMessageUtils.java) presents an offline-rendered **"Google Play — Update Available"** WebView (`appassets[.]shelltemplate[.]internal/`) displaying Stage 2's icon/label, a fabricated **`4.7★` rating (`3.12M reviews`)**, light/dark theme matching, and a fake determinate progress bar (`5% → 92%` every `650 ms`; [`install-state.js`](evidence/stage1/vault/shared/install-state.js)).
 - Evidence points directly to a turnkey commercial dropper framework (`com.shell.template`): [`upgrade-template/i18n.js`](evidence/stage1/vault/upgrade-template/i18n.js) and [`i18n-runtime.js`](evidence/stage1/vault/shared/i18n-runtime.js) support **32 languages/locales** (`en`, `hi`, `bn`, `zh`, `zh-tw`, `es`, `ar`, `ja`, `ru`, etc.) with Simplified Chinese developer comments (`// 多语言配置文件`, `[壳通信]`, `入队事件`) across JS and decompiled Java logs.
 - **Hidden Backdoor:** Tapping the app logo **7 times within 4 seconds** emits `debug.entry.tap` over `ShellWebChannel`, unlocking [`CalendarProvider`](evidence/stage1/decompiled/net/cobalt/note/app/CalendarProvider.java) (manual debug installer & APK exporter) and [`SecureRepository`](evidence/stage1/decompiled/net/cobalt/note/app/SecureRepository.java) (live `ShellStats` config & outbox queue editor).
 - *Deep dive:* [`docs/APK_ANALYSIS.md#42`](docs/APK_ANALYSIS.md#42-routing--hidden-debug-entry-points-startupmodel--searchmessageutils--calendarprovider--audioprovider) & [`#43`](docs/APK_ANALYSIS.md#43-fake-google-play-updater-ui--shellwebchannel-bridge)
@@ -85,7 +85,7 @@ The shortlink redirects to `hxxps://reappget[.]taild916b9[.]ts[.]net/s/YIIWXxsuq
 - *Deep dive:* [`docs/APK_ANALYSIS.md#52`](docs/APK_ANALYSIS.md#52-complete-end-to-end-phishing-ui-flow-verified-from-17-layout-xmls) & [`#53`](docs/APK_ANALYSIS.md#53-persistence-local-data-stores-c2--unresolved-native-libraries)
 
 ### 7. Passive OSINT Reality Check (`taild916b9[.]ts[.]net` & `ghostx-panel`)
-- Passive CT (`certspotter`) and DoH (`dns.google`) lookups uncovered sibling nodes **`apperst[.]taild916b9[.]ts[.]net`** and **`reappdev[.]taild916b9[.]ts[.]net`** alongside `reappget` (with `reappdev` minted the exact day of analysis, `2026-12-06`). All resolve to shared **NetActuate / HostVirtual** Funnel edge relays rather than actor origin servers — meaning IP blocks miss the operator, and abuse takedowns must target tailnet `taild916b9`.
+- Passive CT (`certspotter`) and DoH (`dns.google`) lookups uncovered sibling nodes **`apperst[.]taild916b9[.]ts[.]net`** and **`reappdev[.]taild916b9[.]ts[.]net`** alongside `reappget` (with `reappdev` minted the exact day of analysis, `2026-12-06`). All resolve to shared **NetActuate / HostVirtual** Funnel edge relays rather than actor origin servers — meaning IP blocks miss the operator, and abuse takedowns must target tailnet `taild916b9`. (Assessment 2026-12-06; pass-4 recheck 2026-12-14 in [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) §7: `reappget`/`apperst` now return no DNS record, and three new tailnet nodes were minted 2026-12-07–13.)
 - Embedded Firebase parameters (`ghostx-panel`, sender `407145950785`, client API key `AIzaSyB2e...`; [`strings.xml`](evidence/stage2/strings.xml)) are standard public Android client identifiers rather than leaked backend secrets; any dynamic HTTP C2 URLs (`app_config/network.baseUrl`) remain inside encrypted `shard.cfg`.
 - *Deep dive:* [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) · *IOCs:* [`iocs/iocs.txt`](iocs/iocs.txt)
 
@@ -118,7 +118,9 @@ See the full Mermaid component architecture and 17-screen phishing flow diagrams
 ```text
 .
 ├── README.md                          # Repository overview, highlights & documentation navigation
+├── LICENSE                            # MIT for original docs/scripts (excludes sample & verbatim attacker assets in evidence/)
 ├── SECURITY.md                        # Safe-handling policy & artifact retention notice
+├── requirements.txt                   # Python deps for scripts/ (androguard, loguru)
 ├── .gitignore                         # Excludes work/, unpacked .dex/.so/.bin/.cfg; keeps samples/Mparivahan_NextGen.apk
 ├── samples/
 │   └── Mparivahan_NextGen.apk         # Supplied Stage 1 dropper sample (SHA-256 b26d3de8...)
@@ -132,7 +134,7 @@ See the full Mermaid component architecture and 17-screen phishing flow diagrams
 │   ├── decrypt_payload.py             # Reverses CRLX v1 -> SVLT v2 XOR stream from manifest key -> work/
 │   ├── dex_inventory.py               # Enumerates DEX classes, methods, strings & IOCs via androguard
 │   └── hunt_packed_dex.py             # Measures Stage 2 DPT asset entropy & probes for DEX/zlib headers
-└── evidence/                          # Non-executable static evidence only (~1.9 MB total)
+└── evidence/                          # Static evidence (~1.3 MB total; vault HTML/JS: do not open in browser)
     ├── hashes/                        # MD5 / SHA-1 / SHA-256 of Stage 1, Stage 2, and qod10nsx.zip
     ├── stage1/
     │   ├── AndroidManifest.xml        # Reconstructed Stage 1 manifest (596 lines, 163 permissions)
@@ -141,7 +143,7 @@ See the full Mermaid component architecture and 17-screen phishing flow diagrams
     │   ├── zip_listing.txt            # Stage 1 ZIP listing with falsified timestamps (2019–2026)
     │   ├── dex_classes.txt            # Stage 1 DEX counts (classes.dex: 479 classes; classes2.dex: 80 decoy classes)
     │   ├── ioc_hits.txt               # Regex IOC scan from Stage 1 DEX strings
-    │   ├── vault/                     # Decoded 32-language fake Google Play UI & vault-config.json
+    │   ├── vault/                     # Decoded 32-language fake Play UI & vault-config.json (Google_Play.png omitted: binary)
     │   └── decompiled/                # Sanitized Stage 1 custom Java classes (net.cobalt.note.app + helpers)
     └── stage2/
         ├── AndroidManifest.xml        # Decoded Stage 2 manifest (18 permissions, com.veltrix.documents.*)
@@ -160,7 +162,7 @@ See the full Mermaid component architecture and 17-screen phishing flow diagrams
 
 ## Reproducing Static Analysis & Passive OSINT
 
-Inside an **isolated, offline** analysis environment (`python3` + `androguard`), run the scripts from repo root against [`samples/Mparivahan_NextGen.apk`](samples/Mparivahan_NextGen.apk) (`work/` is gitignored):
+Inside an **isolated, offline** analysis environment (`python3` + deps from [`requirements.txt`](requirements.txt): `pip install -r requirements.txt`), run the scripts from repo root against [`samples/Mparivahan_NextGen.apk`](samples/Mparivahan_NextGen.apk) (`work/` is gitignored; outputs overwrite existing files):
 
 ```bash
 # 1. Strip injected AXML junk chunks from Stage 1's 56.86 MB manifest -> work/stage1_AndroidManifest.xml
@@ -184,4 +186,4 @@ python3 scripts/hunt_packed_dex.py
 ## Scope, Limitations & Responsible Reporting
 
 - **Dynamic DEX Unpacking Not Performed:** Stage 2 (`sad2s.apk`) seals its primary application bytecode inside `assets/meta/shard.cfg` (`7.45 MB`, entropy `8.000`) via `luoyesiqiu/dpt-shell`, and static unpacking with `nitanmarcel/dpt-unpacker` fails (`decrypted shell config isn't UTF-8`). All Stage 2 findings in [`docs/APK_ANALYSIS.md`](docs/APK_ANALYSIS.md) come strictly from verified static artifacts (manifest, 17 decoded layouts, XML configs, resources, DPT stub Java, and `libhev-socks5-server.so` ELF exports).
-- **Zero Active Probing:** No attacker shortlinks, Tailscale Funnel hosts, Firebase RTDB/Firestore/Storage endpoints, or URLScan leads were fetched or probed. Abuse points of contact for **Google Firebase**, **Tailscale (`taild916b9`)**, **`shorturl.ly`**, and **CERT-In** are listed in [`docs/INFRASTRUCTURE.md#5-rules-of-engagement--actionable-reporting-channels`](docs/INFRASTRUCTURE.md#5-rules-of-engagement--actionable-reporting-channels) and [`SECURITY.md`](SECURITY.md#reporting-active-infrastructure).
+- **Zero Active Probing:** No attacker shortlinks, Tailscale Funnel hosts, Firebase RTDB/Firestore/Storage endpoints, or URLScan leads were fetched or probed. Abuse points of contact for **Google Firebase**, **Tailscale (`taild916b9`)**, **`shorturl[.]ly`**, and **CERT-In** are listed in [`docs/INFRASTRUCTURE.md#5-rules-of-engagement--actionable-reporting-channels`](docs/INFRASTRUCTURE.md#5-rules-of-engagement--actionable-reporting-channels) and [`SECURITY.md`](SECURITY.md#reporting-active-infrastructure).

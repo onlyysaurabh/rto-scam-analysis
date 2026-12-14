@@ -46,7 +46,7 @@ Traffic Notice: Your Vehicle <REDACTED> has been fined INR 2,000 for jumping a r
 | **App Label** | `Mparivahan NextGen` | `Mparivahan NextGen` |
 | **Package Name** | `net.cobalt.note.app` | `ayc.npxpndk.oyjnxuesz` (internal component namespace: `com.veltrix.documents.*`) |
 | **Version / SDK** | `1.0` (`versionCode=1`), `minSdk=24`, `targetSdk=36` | `1.0` (`versionCode=2`), `minSdk=23`, `targetSdk=36` |
-| **File Size** | `11,777,020` bytes | `11,232,709` bytes (inside `assets/qod10nsx.zip`, `10,551,804` bytes encrypted) |
+| **File Size** | `11,777,020` bytes | `11,232,709` bytes (CRLX/SVLT container `assets/qod10nsx.zip`, `10,551,804` bytes) |
 | **SHA-256** | `b26d3de8cd939b6441b4218da50c7f91437ea104a76cf11a72cf6be7ce3cb539` | `42f22ca90d106b59dee88b35f63f22162b3f80518a416a5efee53c2fa96ed3d0` |
 | **SHA-1** | `9bbd5a13687b0704fb656d6e738e1d92832b088a` | `1404c2ff82c726e6754ee6c10b49992e5f839d79` |
 | **MD5** | `0a0d0c26b8f88f34651cba3559e4c2f2` | `e78b791a32c0fb5edcdaf63379200964` |
@@ -67,7 +67,7 @@ flowchart TD
 
     subgraph Stage1["Stage 1: Mparivahan_NextGen.apk (net.cobalt.note.app)"]
         S1A["StartupModel (MAIN/LAUNCHER Router)"] -->|"Decrypt CRLX v1 -> SVLT v2\n(C0295b / C0294a)"| S1B["Vault Unpack & Atomic Swap\n&lt;cacheDir&gt;/shell-runtime/active"]
-        S1B -->|"launch.mode=child\ncompletionPolicy=OPEN_TARGET"| S1C["SearchMessageUtils (Fake Google Play WebView)\nhttps://appassets.shelltemplate.internal/"]
+        S1B -->|"launch.mode=child\ncompletionPolicy=OPEN_TARGET"| S1C["SearchMessageUtils (Fake Google Play WebView)\nappassets[.]shelltemplate[.]internal/"]
         S1C -->|"ShellWebChannel JS->Native\ninstall.request"| S1D["C0015e / C0019i Install FSM"]
         S1D -->|"1. vpn.mode=global"| S1E["UploadModel (BlockingVpnService)\n10.99.0.1/32 dead TUN blackhole"]
         S1D -->|"2. canRequestPackageInstalls == false"| S1F["WidgetFragment\nMANAGE_UNKNOWN_APP_SOURCES (6101)"]
@@ -110,9 +110,9 @@ Reconstructed manifest [`../evidence/stage1/AndroidManifest.xml`](../evidence/st
 
 ### 2.2 Stage 2 Component Map (`ayc.npxpndk.oyjnxuesz` / `com.veltrix.documents.*`)
 
-Decoded [`../evidence/stage2/AndroidManifest.xml`](../evidence/stage2/AndroidManifest.xml) reveals **21 malware/app components** (plus standard AndroidX WorkManager, ProfileInstaller, Room, DataTransport, and Firebase providers/services):
+Decoded [`../evidence/stage2/AndroidManifest.xml`](../evidence/stage2/AndroidManifest.xml) reveals **22 custom components** (plus standard AndroidX WorkManager, ProfileInstaller, Room, DataTransport, and Firebase providers/services):
 
-- **DPT Wrapper Entry Points (`ayc.npxpndk.oyjnxuesz.shell.*`):** `ProxyComponentFactory` (`android:appComponentFactory`), `ProxyApplication` (`android:name`), `JniBridge`, `MainActivity` (`"dpt-shell seem not working."`).
+- **DPT Wrapper Entry Points (`ayc.npxpndk.oyjnxuesz.shell.*`):** `ProxyComponentFactory` (`android:appComponentFactory`), `ProxyApplication` (`android:name`), `JniBridge`, `MainActivity` (`"dpt-shell seem not working."`). The last two are stub classes, not manifest components; `com.veltrix.documents.MainActivity` is the Activity counted below.
 - **Phishing UI Activities (`14` under `com.veltrix.documents.*`, all marked `android:excludeFromRecents="true"`):**
   - `SplashActivity` (`exported="true"`, `<action android:name="android.intent.action.MAIN"/>` + `<category android:name="android.intent.category.INFO"/>` — **no `CATEGORY_LAUNCHER`**, keeping the app icon hidden from the drawer!).
   - `MainActivity`, `SignInActivity`, `PaymentMethodActivity`, `CardPaymentActivity`, `CardFailedActivity`, `UpIPinActivity`, `VerifyingUpiPinActivity`, `WrongUpiPinActivity`, `SuccessAnimationActivity`, `PaymentReceiptActivity`, `ChallanDetailActivity`, `ChallanWebActivity` (all `exported="true"`).
@@ -170,7 +170,7 @@ Decoded [`../evidence/stage2/AndroidManifest.xml#L3-L22`](../evidence/stage2/And
 When the victim taps the fake app icon, [`StartupModel`](../evidence/stage1/decompiled/net/cobalt/note/app/StartupModel.java) initializes a dark-themed loading container (`LaunchRouterActivity`) and invokes `C0299f.m333d()` on `Dispatchers.IO`:
 
 1. **Manifest Parameter Extraction ([`C0295b.m328d`](../evidence/stage1/decompiled/p031r/C0295b.java#L226-L265)):**
-   Reads `<application>` `<meta-data>` entries `vault_payload_key` (`5QKa9iQBGMHfPjm/mjPmK1G6TxLtjrySIcWFGmcEUTE=` -> 32-byte key `e5029af6240118c1df3e39bf9a33e62b51ba4f12ed8ebc9221c5851a67045131`) and `vault_payload_asset` (`qod10nsx.zip`).
+   Reads `<application>` `<meta-data>` entries `vault_payload_key` (`5QKa9iQB...E=` -> 32-byte key; full value only in the evidence manifest meta-data) and `vault_payload_asset` (`qod10nsx.zip`).
 2. **Cache Binding & Integrity Check ([`C0299f.m334e`](../evidence/stage1/decompiled/p031r/C0299f.java#L292-L411)):**
    Computes `.payload-id = SHA-256(vault_key || asset_name || String(packageInfo.lastUpdateTime))`. If `<cacheDir>/shell-runtime/active` does not match `.payload-id`, it decrypts into `<cacheDir>/shell-runtime/staging` and atomically swaps `active` -> `obsolete` -> `staging` via `C0295b.m323a()`. Note `NotificationClient` exposes only `shell-runtime` and `debug-install` subpaths under `<cacheDir>`.
 3. **CRLX v1 / SVLT v2 Stream Decryption ([`C0295b.m325e`](../evidence/stage1/decompiled/p031r/C0295b.java#L72-L100) & [`C0294a`](../evidence/stage1/decompiled/p031r/C0294a.java)):**
@@ -205,7 +205,7 @@ From [`vault-config.json`](../evidence/stage1/vault/vault-config.json):
 
 ### 4.3 Fake Google Play Updater UI & `ShellWebChannel` Bridge
 
-`SearchMessageUtils` serves [`upgrade-template/index.html`](../evidence/stage1/vault/upgrade-template/index.html) using `WebViewAssetLoader`-style virtual origin checks (`https://appassets.shelltemplate.internal/upgrade-template/index.html`) with `ShellNativeBridge` attached as a `@JavascriptInterface` ([`C0377e`](../evidence/stage1/decompiled/p035t/C0377e.java)). Key UX features ([`app.js`](../evidence/stage1/vault/upgrade-template/app.js), [`install-state.js`](../evidence/stage1/vault/shared/install-state.js), [`shell-web-channel.js`](../evidence/stage1/vault/shared/shell-web-channel.js)):
+`SearchMessageUtils` serves [`upgrade-template/index.html`](../evidence/stage1/vault/upgrade-template/index.html) using `WebViewAssetLoader`-style virtual origin checks (`appassets[.]shelltemplate[.]internal/upgrade-template/index.html`) with `ShellNativeBridge` attached as a `@JavascriptInterface` ([`C0377e`](../evidence/stage1/decompiled/p035t/C0377e.java)). Key UX features ([`app.js`](../evidence/stage1/vault/upgrade-template/app.js), [`install-state.js`](../evidence/stage1/vault/shared/install-state.js), [`shell-web-channel.js`](../evidence/stage1/vault/shared/shell-web-channel.js)):
 
 - Dynamically populates `window.__SHELL_BOOTSTRAP__` with the child APK's icon/label (`PackageManager.getPackageArchiveInfo`), `"Update Available"`, fake `"4.7"` star rating & `"3.12M reviews"`, dark/light theme matching, and a `"More Info"` section listing *Internet access*, *Install unknown apps*, and *Storage access (Android 9 and below)*.
 - Keeps the `"update-screen"` visible during initial `checking_vpn` / `vpn_permission_required` prompts (`isVpnPhase`) so VPN consent appears to be part of Play Store verification, flipping only the button text to `"Updating…"`.
@@ -259,7 +259,7 @@ this.f600c = parcelFileDescriptorEstablish; // Stored, never read or written!
 
 ### 5.1 DPT Native Shell (`luoyesiqiu/dpt-shell`) & Unpacking Boundary
 
-Decrypted `sad2s.apk` carries a tiny `classes.dex` (`129,013` bytes, **6 classes** under `ayc.npxpndk.oyjnxuesz.shell.*` + generated `R` class):
+Decrypted `sad2s.apk` carries a tiny `classes.dex` (`129,013` bytes, **6 classes** total under `ayc.npxpndk.oyjnxuesz.shell.*`, incl. generated stubs `a`/`b`; no `R` class in `class_defs`):
 
 - [`ProxyComponentFactory`](../evidence/stage2/dpt_stub/ProxyComponentFactory.java) (`AppComponentFactory`) and [`ProxyApplication`](../evidence/stage2/dpt_stub/ProxyApplication.java) execute before any app component is instantiated.
 - [`AbstractC0000a.m7c()`](../evidence/stage2/dpt_stub/AbstractC0000a.java#L59-L188) checks `VMRuntime.vmInstructionSet()`, compares CRC32, extracts `assets/vwwwwwvwww/<isa>/lib830f622c2304076e.so` (`arm`, `arm64`, `x86`, `x86_64`) into `<dataDir>/dpt-libs/<isa>/lib830f622c2304076e.so`, sets mode `0444` (`Os.chmod(..., 292)`), and loads it via `JniBridge.m0a()` (`System.load()`).
@@ -307,14 +307,14 @@ Key UI stages and manipulation mechanisms:
 
 - **SMS Exfiltration Outbox Artifacts:** [`backup_rules.xml`](../evidence/stage2/res_xml/backup_rules.xml) and [`data_extraction_rules.xml`](../evidence/stage2/res_xml/data_extraction_rules.xml) explicitly exclude Android Auto Backup / device transfers on SQLite database **`sms_v2_outbox.db`** (`-wal`, `-shm`) and **`sms_history_cursor_v2.xml`**, proving structured Room/SQLite queuing and cursor-based incremental SMS sync.
 - **Account Sync & Reboot Resilience:** [`authenticator.xml`](../evidence/stage2/res_xml/authenticator.xml) and [`sync_adapter.xml`](../evidence/stage2/res_xml/sync_adapter.xml) register hidden (`userVisible="false"`, `isAlwaysSyncable="true"`) sync adapter infrastructure (`accountType="com.veltrix.documents"`, `contentAuthority="com.veltrix.documents.sync"`), alongside `BootReceiver` (`directBootAware="true"`) and `SyncForegroundService` (`remoteMessaging`, `stopWithTask="false"`).
-- **Bundled Firebase & Google Libraries:** `kotlin-tooling-metadata.json` + property descriptors in `sad2s.apk` confirm bundled Firebase Firestore, Firebase Messaging (`17.2.0`), Firebase Installations, Room, WorkManager, OkHttp3, and Protobuf runtime targeting project **`ghostx-panel`** (`https://ghostx-panel-default-rtdb[.]firebaseio[.]com`, sender `407145950785`, storage `ghostx-panel[.]firebasestorage[.]app`).
+- **Bundled Firebase & Google Libraries:** `kotlin-tooling-metadata.json` + property descriptors in `sad2s.apk` confirm bundled Firebase Firestore, Firebase Messaging (`play-services-cloud-messaging 17.2.0`; no `firebase-messaging.properties` in the APK), Firebase Installations, Room, WorkManager, OkHttp3, and Protobuf runtime targeting project **`ghostx-panel`** (`https://ghostx-panel-default-rtdb[.]firebaseio[.]com`, sender `407145950785`, storage `ghostx-panel[.]firebasestorage[.]app`).
 - **Native SOCKS5 Library (`lib/arm64-v8a/libhev-socks5-server.so`):** `183,192`-byte ELF64 AArch64 shared library (`Android NDK r29`, GNU BuildID `a9edf78813909c417ef23ff4beefb37bb425b484`) matching open-source `heiher/hev-socks5-server`. Exports `JNI_OnLoad`, `hev_socks5_server_main_from_file`, `hev_socks5_server_main_from_str`, `hev_socks5_server_quit`, and `hev_config_get_{listen,bind,auth}_*` getters. No YAML config (`main.yml`) or hardcoded remote IP exists in unpacked assets or `.rodata`; any caller parameters remain inside `assets/meta/shard.cfg`.
 
 ---
 
 ## 6. Reproducing Static Analysis & Next Dynamic Steps
 
-Obtain the sample independently matching SHA-256 `b26d3de8...` (place at `samples/Mparivahan_NextGen.apk`, gitignored) and run from repo root:
+The sample is tracked at `samples/Mparivahan_NextGen.apk` (verify SHA-256 `b26d3de8...` against [`../evidence/hashes/sha256.txt`](../evidence/hashes/sha256.txt)). Install deps with `pip install -r requirements.txt`, then run from repo root:
 
 ```bash
 # 1. Strip injected AXML junk chunks and decode Stage 1 AndroidManifest.xml

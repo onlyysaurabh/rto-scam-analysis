@@ -1,4 +1,4 @@
-# Defanged IOCs — Mparivahan NextGen Campaign (2026-12-06)
+# Defanged IOCs — Mparivahan NextGen Campaign (2026-12-06; pass 4 recheck 2026-12-14)
 # Static and passive OSINT only. Do NOT fetch malicious URLs or probe endpoints.
 # To refang: replace [.] with . and hxxp with http.
 
@@ -13,8 +13,8 @@ hxxps://appassets[.]shelltemplate[.]internal/upgrade-template/index.html   # Int
 project_id=ghostx-panel
 gcm_defaultSenderId=407145950785
 google_app_id=1:407145950785:android:e80dffb1beeab689fea0c0
-default_web_client_id=407145950785-at7kjj892ouaqpiuliv64bi9n65k5cgb.apps.googleusercontent.com
-google_api_key=AIzaSyB2eDre6O_WIEpCwek8Ff-vRb15m-oTAQc
+default_web_client_id=407145950785-at7kjj892ouaqpiuliv64bi9n65k5cgb[.]apps[.]googleusercontent[.]com
+google_api_key=AIzaSyB2e...   # truncated; full public client key in evidence/stage2/strings.xml
 
 ## Android Package & Namespace Indicators
 net.cobalt.note.app                     # Stage 1 outer dropper ("Mparivahan NextGen")
@@ -59,7 +59,7 @@ native_lib=libhev-socks5-server.so
 job_id=7101  # SystemFactory stats uploader
 
 ## Cryptographic / Packer / Framework Signatures
-vault_payload_key=5QKa9iQBGMHfPjm/mjPmK1G6TxLtjrySIcWFGmcEUTE=
+vault_payload_key=5QKa9iQB...E=   # truncated; full 32-byte value only in evidence/stage1/AndroidManifest.xml meta-data
 vault_payload_asset=qod10nsx.zip
 layer_headers=CRLX v1 (SHA-256(key+"|crlx-v1") XOR IV1) -> SVLT v2 (key XOR IV2)
 dpt_assets=assets/meta/shard.cfg , manifest.cfg , values.dat , assets/files/strings_v5.cfg , assets/d_shell_data_001 , assets/OoooooOooo
@@ -111,3 +111,43 @@ hxxps://mparivahanechallansgov[.]xyz
 hxxps://parrivahansewa[.]com/e-challan-parivahan/
 hxxps://github[.]com/memerhekjej/apk2/releases/download/apk/Mparivahan[.]apk
 hxxps://github[.]com/parkerhereji/apk/releases/download/apk/Mparivahan[.]apk
+
+## Pass 4 (2026-12-14) — New Tailnet Nodes (Cert Spotter CT; edge IPs shared NetActuate/HostVirtual, not actor origin)
+localmachinex[.]taild916b9[.]ts[.]net
+makerbrop[.]taild916b9[.]ts[.]net
+goproapps[.]taild916b9[.]ts[.]net
+ct_sha256=576873d3b8130123d25ebf4ad47b1af53e4866afc2cd69d8c2d2571f7dc2ff5a  localmachinex (2026-12-07)
+ct_sha256=58ee89bfcd6ecd7b035b58932414741a86eb5e89776141c5c97154f1084219b9  makerbrop (2026-12-08)
+ct_sha256=2f0b4b5d02d57725e9726a5c9779612405d0ca5d3c12fe9b024c9ded6f8ec25d  goproapps (2026-12-13)
+ipv4=176[.]58[.]90[.]46    # localmachinex (RDAP NETACTUATE-PARIS 176[.]58[.]90[.]0/24)
+ipv4=176[.]58[.]90[.]63    # localmachinex
+ipv4=176[.]58[.]90[.]145   # localmachinex
+ipv6=2a00:dd80:3e::47e     # localmachinex
+ipv6=2a00:dd80:3e::e2c     # localmachinex
+ipv6=2a00:dd80:3e::b3a     # localmachinex
+# DNS status 2026-12-14 (DoH): reappget/apperst returned no A/AAAA (Status 3, no record returned); reappdev unchanged.
+# makerbrop resolves on the former reappget edge set (185[.]40[.]234[.]37/172/210); goproapps on 209[.]177[.]145[.]97/192 pool.
+hxxps://reappget[.]taild916b9[.]ts[.]net/s/453UuW94cITMFjbN   # urlscan-indexed 2026-12-08, unverified lead
+hxxps://shorturl[.]ly/mpaarivahaan   # urlscan task URL 2026-12-07, spelling as indexed, unverified lead
+
+## Pass 4 urlscan filename:Mparivahan* date:>2026-12-06 — 43 rows / 20 unique page domains, unverified lookalike leads
+exploreonlineresult[.]com   # pages: mparivahanportal[.]live, mparivahanservice[.]com
+hxxps://github[.]com/bro69rare-lang/newws/raw/refs/heads/main/mparivahan[.]apk
+mparivahan-978a5[.]web[.]app
+mparivahan-cha11an[.]org
+mparivahan-gov[.]hbmc[.]net
+mparivahan-gov[.]ldtp[.]com
+mparivahan-gov[.]okzk[.]com
+mparivahan-m1[.]org
+mparivahan-nxtgen10[.]org
+mparivahan[.]altnix[.]in
+mparivahan[.]de5[.]net
+mparivahana[.]duckdns[.]org
+mparivahann001[.]duckdns[.]org
+mparivahannchallan-portal[.]pages[.]dev
+mparivahannextgen00[.]duckdns[.]org
+mparivahannextgenm[.]org
+mparivahannxtgen[.]org
+nextgen-mparivahan87[.]org
+parivaahan[.]nl
+release-assets[.]githubusercontent[.]com   # page domain only (GitHub release APK rows)

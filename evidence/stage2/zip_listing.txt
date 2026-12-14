@@ -1,4 +1,4 @@
-Archive:  analysis/payload_unzip/payload/sad2s.apk
+Archive:  work/payload_unzip/payload/sad2s.apk
   Length      Date    Time    Name
 ---------  ---------- -----   ----
    183192  2026-12-06 06:49   lib/arm64-v8a/libhev-socks5-server.so
